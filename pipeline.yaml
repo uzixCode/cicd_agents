@@ -1,0 +1,29 @@
+ssh:
+  host: "your.server.com"
+  port: 22
+  user: "username"
+  password: "yourpassword"
+
+vars:
+  PROJECT_NAME: "my_awesome_app"
+  DEPLOY_DIR: "/tmp/deploy"
+
+steps:
+  - name: "Local status"
+    type: "local"
+    command: "echo 'Deploying ${PROJECT_NAME} using user ${SSH_USER}'"
+
+  - name: "Remote test with password"
+    type: "remote"
+    command: "echo 'SSH Password is ${SSH_PASSWORD}'" # Note: Be careful with sensitive data in logs!
+
+  - name: "Create remote directory"
+    type: "remote"
+    command: "mkdir -p ${DEPLOY_DIR}"
+
+  - name: "Upload project"
+    type: "upload"
+    source: "./"
+    dest: "${DEPLOY_DIR}/${PROJECT_NAME}"
+
+
